@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Melat Nigussie — Jobs & Childhood Cancer Support</title>
+  <meta name="description" content="Job opportunities for Ethiopians + supporting kids with childhood cancer. Join Telegram for daily updates." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- QR generator (needs internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#070707;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.04);
+      --line:rgba(255,255,255,.14);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.70);
+
+      --yellow:#ffd000;
+      --yellow2:#ffea78;
+      --black:#070707;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --r:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 15% 10%, rgba(255,208,0,.20), transparent 60%),
+        radial-gradient(700px 520px at 85% 18%, rgba(255,208,0,.12), transparent 65%),
+        linear-gradient(180deg, #050505, #0b0b0b 60%, #050505);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px; margin:0 auto; padding:22px 16px 70px;}
+
+    /* Top bar */
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      text-decoration:none;
+    }
+    .logoBox{
+      width:46px; height:46px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);
+      background:linear-gradient(135deg, rgba(255,208,0,.95), rgba(255,234,120,.80));
+      box-shadow:0 16px 40px rgba(0,0,0,.35);
+      display:grid; place-items:center;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .logoBox img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .brandText b{display:block; font-weight:950; letter-spacing:-.2px;}
+    .brandText span{display:block; color:var(--muted); font-size:12px; margin-top:2px;}
+
+    .langSwitch{
+      display:flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border-radius:999px;
+      padding:6px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .pill{
+      border:0; cursor:pointer;
+      padding:8px 12px;
+      border-radius:999px;
+      background:transparent;
+      color:rgba(255,255,255,.80);
+      font-weight:950;
+    }
+    .pill.active{
+      background: linear-gradient(135deg, rgba(255,208,0,.98), rgba(255,234,120,.85));
+      color:#1a1400;
+    }
+
+    /* Hero */
+    .hero{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-150px -150px auto auto;
+      width:460px; height:460px;
+      background:radial-gradient(circle, rgba(255,208,0,.24), transparent 60%);
+      transform:rotate(10deg);
+      pointer-events:none;
+      filter:blur(2px);
+    }
+    .heroInner{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      padding:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .heroInner{grid-template-columns:1fr;} }
+
+    .banner{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.03);
+      overflow:hidden;
+      position:relative;
+      min-height:260px;
+    }
+    .banner img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.08) contrast(1.08);
+    }
+    .bannerShade{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.78) 88%);
+    }
+    .bannerText{
+      position:absolute; left:14px; bottom:12px; right:14px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.45);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:950;
+      font-size:12px;
+      backdrop-filter: blur(6px);
+      width:fit-content;
+    }
+    .tagDot{
+      width:8px; height:8px; border-radius:50%;
+      background:var(--yellow);
+      box-shadow:0 0 0 4px rgba(255,208,0,.22);
+    }
+
+    h1{
+      margin:10px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .lead{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:15.5px;
+    }
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.05);
+      text-decoration:none;
+      font-weight:950;
+      cursor:pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,234,120,.60)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(255,208,0,.98), rgba(255,234,120,.85));
+      border-color: rgba(255,234,120,.55);
+      color:#1a1400;
+      box-shadow:0 18px 50px rgba(255,208,0,.18);
+    }
+    .btn.primary:hover{transform: translateY(-2px)}
+    .btn.dark{background:rgba(0,0,0,.22);}
+    .btn small{opacity:.9; font-weight:950}
+
+    .side{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      padding:16px;
+    }
+    .bullets{margin:0; padding-left:18px; color:var(--muted); line-height:1.75; font-size:14px}
+    .note{
+      margin-top:12px;
+      padding:12px;
+      border-radius:16px;
+      border:1px dashed rgba(255,234,120,.55);
+      background: rgba(255,208,0,.10);
+      color: rgba(255,255,255,.90);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    /* Sections */
+    .section{
+      margin-top:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius:var(--r);
+      box-shadow: 0 14px 50px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .sectionHead{
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:12px; flex-wrap:wrap;
+      padding:16px 16px 10px;
+    }
+    .sectionHead h3{margin:0; font-size:18px; letter-spacing:-.2px}
+    .sectionHead p{margin:6px 0 0; color:var(--muted); line-height:1.6; font-size:14px; max-width:72ch}
+    .sectionBody{padding:0 16px 16px;}
+
+    .jobsGrid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width: 860px){ .jobsGrid{grid-template-columns:1fr;} }
+
+    .card{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18);
+      border-radius:18px;
+      padding:12px;
+      overflow:hidden;
+    }
+    .card b{display:block; font-weight:950; margin-bottom:6px;}
+    .card .meta{color:rgba(255,255,255,.70); font-size:12px; line-height:1.5}
+
+    .embed{
+      margin-top:10px;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.20);
+      min-height:120px;
+      display:grid;
+      place-items:center;
+      color:rgba(255,255,255,.65);
+      font-size:13px;
+      padding:10px;
+      text-align:center;
+    }
+
+    /* Gallery */
+    .galleryGrid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 980px){ .galleryGrid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 480px){ .galleryGrid{grid-template-columns: 1fr;} }
+    .thumb{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.20);
+      cursor:pointer;
+      min-height:140px;
+    }
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.03); transition:transform .18s ease;}
+    .thumb:hover img{transform:scale(1.07)}
+    .thumb .label{
+      position:absolute; left:10px; bottom:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:950;
+      font-size:12px;
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.86);
+      display:none;
+      place-items:center;
+      padding:18px;
+      z-index:999;
+    }
+    .lightbox.show{display:grid;}
+    .lightbox img{
+      width:min(1080px, 96vw);
+      max-height:88vh;
+      object-fit:contain;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.20);
+    }
+
+    /* QR */
+    .qrGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    @media (max-width: 520px){ .qrGrid{grid-template-columns:1fr;} }
+    .qrBox{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.20);
+      border-radius:18px;
+      padding:12px;
+    }
+    .qrTitle{font-weight:950; font-size:13px; margin:0 0 10px;}
+    .qrCanvas{
+      display:grid; place-items:center;
+      padding:10px;
+      border-radius:16px;
+      background:#fff;
+    }
+
+    .footer{
+      margin-top:16px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      color:rgba(255,255,255,.55);
+      font-size:12px;
+      padding:6px 4px 0;
+    }
+
+    .am{font-family: "Noto Sans Ethiopic", Inter, system-ui, sans-serif;}
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,15,15,.94);
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:14px;
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      font-size:13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index:1000;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px);}
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="brand" href="#" aria-label="Home">
+        <!-- LOGO -->
+        <div class="logoBox" title="Logo">
+          <img src="logo.jpg" alt="Logo"
+               onerror="this.style.display='none'; this.parentElement.textContent='MN'; this.parentElement.style.fontWeight='950'; this.parentElement.style.color='#1a1400';"/>
+        </div>
+        <div class="brandText">
+          <b data-i18n="brandTitle">Melat Nigussie</b>
+          <span data-i18n="brandSub">Jobs for Ethiopians • Childhood cancer support</span>
+        </div>
+      </a>
+
+      <div class="langSwitch" aria-label="Language switch">
+        <button class="pill active" id="btnEN" type="button">EN</button>
+        <button class="pill am" id="btnAM" type="button">አማ</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="heroInner">
+        <div class="banner">
+          <img src="hero.jpg" alt="Hero banner"
+               onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='grid';" />
+          <div id="heroFallback" style="display:none; height:100%; padding:18px; place-items:center; color:rgba(255,255,255,.75);">
+            Add banner image: <b>hero.jpg</b> (same folder)
+          </div>
+          <div class="bannerShade"></div>
+          <div class="bannerText">
+            <div class="tag"><span class="tagDot"></span> <span data-i18n="heroTag">Official Website</span></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h1 data-i18n="heroTitle">Jobs + Hope for Families</h1>
+          <p class="lead" data-i18n="heroLead">
+            I post job opportunities to help Ethiopians find work. I also support children with cancer through
+            Tesfa Addis Parents Childhood Cancer Organization.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn primary" href="https://t.me/melat_nigussie_16" target="_blank" rel="noopener">
+              <span data-i18n="ctaTelegram">Open Telegram Jobs Feed</span> <small>→</small>
+            </a>
+
+            <a class="btn dark" href="https://www.facebook.com/melate.nigussie.5/" target="_blank" rel="noopener">
+              <span data-i18n="ctaFacebook">Follow on Facebook</span> <small>→</small>
+            </a>
+
+            <button class="btn" id="copyLinks" type="button">
+              <span data-i18n="ctaCopy">Copy Links</span>
+            </button>
+          </div>
+
+          <ul class="bullets" style="margin-top:12px;">
+            <li data-i18n="bullet1">Daily job posts on Telegram</li>
+            <li data-i18n="bullet2">Professional, safe information sharing</li>
+            <li data-i18n="bullet3">Helping children & families facing cancer</li>
+          </ul>
+
+          <div class="note" data-i18n="note">
+            Note: To see all jobs, tap the Telegram button. This website also shows featured job posts below.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR Codes -->
+    <section class="section" id="qr">
+      <div class="sectionHead">
+        <div>
+          <h3>QR Codes</h3>
+          <p>Scan to open Telegram or Facebook.</p>
+        </div>
+      </div>
+      <div class="sectionBody">
+        <div class="qrGrid">
+          <div class="qrBox">
+            <p class="qrTitle">Telegram</p>
+            <div class="qrCanvas" id="qrTelegram"></div>
+            <p class="meta" style="margin:10px 0 0; color:rgba(255,255,255,.70); font-size:12px;">
+              t.me/melat_nigussie_16
+            </p>
+          </div>
+          <div class="qrBox">
+            <p class="qrTitle">Facebook</p>
+            <div class="qrCanvas" id="qrFacebook"></div>
+            <p class="meta" style="margin:10px 0 0; color:rgba(255,255,255,.70); font-size:12px;">
+              facebook.com/melate.nigussie.5
+            </p>
+          </div>
+        </div>
+        <div class="note" style="margin-top:12px;">
+          If QR doesn’t show, make sure you are connected to the internet (QR uses a CDN script).
+        </div>
+      </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="section" id="jobs">
+      <div class="sectionHead">
+        <div>
+          <h3 data-i18n="jobsTitle">Latest Job Posts</h3>
+          <p data-i18n="jobsLead">Featured job posts from the Telegram channel. For the full list, open Telegram.</p>
+        </div>
+        <div class="ctaRow" style="margin:0;">
+          <a class="btn primary" href="https://t.me/melat_nigussie_16" target="_blank" rel="noopener">
+            <span data-i18n="jobsCta">See all jobs on Telegram</span> <small>→</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="sectionBody">
+        <div class="jobsGrid" id="jobEmbeds"></div>
+      </div>
+    </section>
+
+    <!-- Cancer Support -->
+    <section class="section" id="support">
+      <div class="sectionHead">
+        <div>
+          <h3 data-i18n="supportTitle">Supporting Children with Cancer</h3>
+          <p data-i18n="supportLead">
+            I help children and families through Tesfa Addis Parents Childhood Cancer Organization — support, awareness, and compassion.
+          </p>
+        </div>
+      </div>
+
+      <div class="sectionBody">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="card">
+            <b data-i18n="supportCard1Title">Awareness</b>
+            <div class="meta" data-i18n="supportCard1Text">
+              Sharing awareness and supporting families who need strength and care.
+            </div>
+          </div>
+          <div class="card">
+            <b data-i18n="supportCard2Title">How you can help</b>
+            <div class="meta" data-i18n="supportCard2Text">
+              Share the website, follow updates, and support trusted local efforts helping children receive care.
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:12px;" data-i18n="supportNote">
+          Contact: If you want to collaborate or support, message me on Telegram or Facebook.
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="sectionHead">
+        <div>
+          <h3>Gallery</h3>
+          <p>Photos from community work and moments.</p>
+        </div>
+      </div>
+      <div class="sectionBody">
+        <div class="galleryGrid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>
+        Telegram: <a href="https://t.me/melat_nigussie_16" target="_blank" rel="noopener">t.me/melat_nigussie_16</a>
+        <span style="margin:0 8px;">•</span>
+        Facebook: <a href="https://www.facebook.com/melate.nigussie.5/" target="_blank" rel="noopener">facebook.com/melate.nigussie.5</a>
+      </div>
+      <div data-i18n="footerSmall">Made for community impact.</div>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" alt="Preview"/>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const TELEGRAM_URL = "https://t.me/melat_nigussie_16";
+    const FACEBOOK_URL = "https://www.facebook.com/melate.nigussie.5/";
+
+    // ✅ YOUR JOB POSTS (ADDED)
+    const TELEGRAM_POST_LINKS = [
+      "https://t.me/melat_nigussie_16/1463",
+      "https://t.me/melat_nigussie_16/1462",
+      "https://t.me/melat_nigussie_16/1461"
+    ];
+
+    // ✅ Gallery images (same folder)
+    const GALLERY_IMAGES = [
+      {src:"photo1.jpg", label:"Photo 1"},
+      {src:"photo2.jpg", label:"Photo 2"},
+      {src:"photo3.jpg", label:"Photo 3"},
+      {src:"photo4.jpg", label:"Photo 4"},
+      {src:"photo5.jpg", label:"Photo 5"}
+    ];
+
+    const STR = {
+      en: {
+        brandTitle:"Melat Nigussie",
+        brandSub:"Jobs for Ethiopians • Childhood cancer support",
+        heroTag:"Official Website",
+        heroTitle:"Jobs + Hope for Families",
+        heroLead:"I post job opportunities to help Ethiopians find work. I also support children with cancer through Tesfa Addis Parents Childhood Cancer Organization.",
+        ctaTelegram:"Open Telegram Jobs Feed",
+        ctaFacebook:"Follow on Facebook",
+        ctaCopy:"Copy Links",
+        bullet1:"Daily job posts on Telegram",
+        bullet2:"Professional, safe information sharing",
+        bullet3:"Helping children & families facing cancer",
+        note:"Note: To see all jobs, tap the Telegram button. This website also shows featured job posts below.",
+        jobsTitle:"Latest Job Posts",
+        jobsLead:"Featured job posts from the Telegram channel. For the full list, open Telegram.",
+        jobsCta:"See all jobs on Telegram",
+        supportTitle:"Supporting Children with Cancer",
+        supportLead:"I help children and families through Tesfa Addis Parents Childhood Cancer Organization — support, awareness, and compassion.",
+        supportCard1Title:"Awareness",
+        supportCard1Text:"Sharing awareness and supporting families who need strength and care.",
+        supportCard2Title:"How you can help",
+        supportCard2Text:"Share the website, follow updates, and support trusted local efforts helping children receive care.",
+        supportNote:"Contact: If you want to collaborate or support, message me on Telegram or Facebook.",
+        footerSmall:"Made for community impact.",
+        copied:"Links copied!"
+      },
+      am: {
+        brandTitle:"ሜላት ንጉሴ",
+        brandSub:"ለኢትዮጵያውያን ስራ • የህፃናት ካንሰር ድጋፍ",
+        heroTag:"ድህረ-ገጽ",
+        heroTitle:"ስራ እድል + ተስፋ",
+        heroLead:"ለኢትዮጵያውያን የስራ እድሎችን እጋራለሁ። እንዲሁም በTesfa Addis Parents Childhood Cancer Organization ህፃናትን እና ቤተሰቦቻቸውን እደግፋለሁ።",
+        ctaTelegram:"የTelegram የስራ መዝገብ ክፈት",
+        ctaFacebook:"በፌስቡክ ይከተሉ",
+        ctaCopy:"ሊንኮችን ቅዳ",
+        bullet1:"በTelegram የቀን የስራ ፖስቶች",
+        bullet2:"የተደራጀ እና የተሟላ መረጃ",
+        bullet3:"ለህፃናት እና ለቤተሰቦች ድጋፍ",
+        note:"ማስታወሻ: ሁሉንም የስራ ፖስቶች ለማየት Telegram ይክፈቱ። ከታች የተመረጡ ፖስቶች ይታያሉ።",
+        jobsTitle:"የቅርብ ጊዜ የስራ ፖስቶች",
+        jobsLead:"ከTelegram ቻናል የተመረጡ ፖስቶች። ሙሉ ዝርዝር ለማየት Telegram ይክፈቱ።",
+        jobsCta:"ሁሉንም ስራ በTelegram ይመልከቱ",
+        supportTitle:"ለህፃናት ካንሰር ድጋፍ",
+        supportLead:"በTesfa Addis Parents Childhood Cancer Organization ህፃናትን እና ቤተሰቦቻቸውን በድጋፍ፣ ግንዛቤ እና ርህራሄ እንረዳለን።",
+        supportCard1Title:"ግንዛቤ",
+        supportCard1Text:"ግንዛቤ ማበረታታት እና ቤተሰቦችን መደገፍ።",
+        supportCard2Title:"እርዳታ እንዴት ይችላሉ",
+        supportCard2Text:"ድህረ-ገጹን ያጋሩ፣ ዝመናዎችን ይከታተሉ እና ታማኝ የአካባቢ ጥረቶችን ይደግፉ።",
+        supportNote:"እውቂያ: ለመተባበር ወይም ለመደገፍ Telegram ወይም Facebook መልዕክት ላኩ።",
+        footerSmall:"ለማህበረሰብ ተፅዕኖ የተሰራ።",
+        copied:"ሊንኮቹ ተቀዱ!"
+      }
+    };
+
+    // Toast
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 1500);
+    }
+
+    // Language
+    const btnEN = document.getElementById("btnEN");
+    const btnAM = document.getElementById("btnAM");
+    function setLang(lang){
+      const dict = STR[lang] || STR.en;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        const val = dict[key];
+        if (val == null) return;
+        el.textContent = val;
+        if (lang === "am") el.classList.add("am");
+      });
+      btnEN.classList.toggle("active", lang === "en");
+      btnAM.classList.toggle("active", lang === "am");
+      document.documentElement.lang = (lang === "am") ? "am" : "en";
+      localStorage.setItem("lang", lang);
+    }
+    btnEN.addEventListener("click", ()=> setLang("en"));
+    btnAM.addEventListener("click", ()=> setLang("am"));
+
+    // Copy links
+    document.getElementById("copyLinks").addEventListener("click", async ()=>{
+      const lang = localStorage.getItem("lang") || "en";
+      const dict = STR[lang] || STR.en;
+      const text = `Telegram: ${TELEGRAM_URL}\nFacebook: ${FACEBOOK_URL}`;
+      try{
+        if (navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position="fixed";
+          ta.style.left="-9999px";
+          document.body.appendChild(ta);
+          ta.focus(); ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(dict.copied);
+      } catch(e){
+        showToast("Copy failed");
+      }
+    });
+
+    // Render QR
+    function renderQR(){
+      const tg = document.getElementById("qrTelegram");
+      const fb = document.getElementById("qrFacebook");
+      tg.innerHTML=""; fb.innerHTML="";
+      try{
+        new QRCode(tg, { text: TELEGRAM_URL, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+        new QRCode(fb, { text: FACEBOOK_URL, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+      } catch(e){
+        tg.textContent = "QR failed (no internet)";
+        fb.textContent = "QR failed (no internet)";
+      }
+    }
+
+    // Telegram embeds
+    function parseTelegramPost(link){
+      try{
+        const u = new URL(link);
+        const parts = u.pathname.split("/").filter(Boolean);
+        if (parts.length >= 2) return `${parts[0]}/${parts[1]}`;
+      }catch(e){}
+      return null;
+    }
+
+    function renderEmbeds(){
+      const jobEmbeds = document.getElementById("jobEmbeds");
+      jobEmbeds.innerHTML = "";
+
+      TELEGRAM_POST_LINKS.forEach((link, i)=>{
+        const key = parseTelegramPost(link);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <b>Job Post #${i+1}</b>
+          <div class="meta">${link}</div>
+          <div class="embed" id="embed_${i}">Loading…</div>
+        `;
+        jobEmbeds.appendChild(card);
+
+        if (!key){
+          document.getElementById(`embed_${i}`).textContent = "Invalid Telegram post link.";
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://telegram.org/js/telegram-widget.js?22";
+        script.setAttribute("data-telegram-post", key);
+        script.setAttribute("data-width", "100%");
+        script.setAttribute("data-userpic", "true");
+        script.setAttribute("data-dark", "1");
+
+        const box = document.getElementById(`embed_${i}`);
+        box.innerHTML = "";
+        box.appendChild(script);
+      });
+    }
+
+    // Gallery + Lightbox
+    const grid = document.getElementById("galleryGrid");
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+
+    function renderGallery(){
+      grid.innerHTML="";
+      GALLERY_IMAGES.forEach((item)=>{
+        const div = document.createElement("div");
+        div.className="thumb";
+        div.innerHTML = `
+          <img src="${item.src}" alt="${item.label}" onerror="this.closest('.thumb').style.display='none'"/>
+          <div class="label">${item.label}</div>
+        `;
+        div.addEventListener("click", ()=>{
+          lbImg.src = item.src;
+          lb.classList.add("show");
+        });
+        grid.appendChild(div);
+      });
+    }
+    lb.addEventListener("click", (e)=>{
+      if (e.target === lb) lb.classList.remove("show");
+    });
+
+    // Init
+    renderQR();
+    renderEmbeds();
+    renderGallery();
+    setLang(localStorage.getItem("lang") || "en");
+  </script>
+</body>
+</html>
